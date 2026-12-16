@@ -13,5 +13,5 @@ pypdf>=4.0
 # because it depends on the original webrtcvad, which imports pkg_resources (removed in
 # setuptools 81+). These are its dependencies, with the maintained webrtcvad-wheels fork instead.
 librosa>=0.10
-scipy>=1.11
+scipy>=1.18.1
 webrtcvad-wheels>=2.0.14
