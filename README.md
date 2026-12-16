@@ -156,3 +156,7 @@ Server → client: `status`, `transcript {speaker,text,stt_ms}`, `classification
 - Session history and a post-session report (questions asked, answer quality over time)
 - Diarization with pyannote on a GPU box for multi-interviewer panels
 - Hindi / Hinglish support: set `WHISPER_LANGUAGE=` (auto) and use a multilingual answer model
+
+## License
+
+[MIT](LICENSE)
