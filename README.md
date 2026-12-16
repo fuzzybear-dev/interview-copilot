@@ -7,6 +7,8 @@ A real-time interview copilot and mock-interview trainer. It detects when a ques
 - **System design**: clarify → requirements → estimates → components → deep dive → trade-offs
 - **Mock mode**: the app asks you a question out loud, you answer, and it scores your answer and suggests a stronger version
 
+![Interview Copilot: live transcript on the left, a streamed answer card for a technical question on the right](docs/screenshot.png)
+
 ```mermaid
 flowchart LR
   Mic[Browser mic<br/>AudioWorklet 16 kHz PCM] -- WebSocket binary --> VAD[Silero VAD<br/>utterance segmentation]
