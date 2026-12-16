@@ -1,0 +1,17 @@
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic-settings>=2.4
+openai>=1.50
+numpy>=1.26
+torch>=2.2
+silero-vad>=5.1
+faster-whisper>=1.0
+sentence-transformers>=3.0
+pypdf>=4.0
+# Voice enrollment / speaker filter. resemblyzer itself is installed separately with
+#   pip install --no-deps resemblyzer
+# because it depends on the original webrtcvad, which imports pkg_resources (removed in
+# setuptools 81+). These are its dependencies, with the maintained webrtcvad-wheels fork instead.
+librosa>=0.10
+scipy>=1.11
+webrtcvad-wheels>=2.0.14

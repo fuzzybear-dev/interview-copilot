@@ -1,0 +1,15 @@
+node_modules/
+.next/
+frontend/certificates/
+.venv/
+__pycache__/
+*.pyc
+backend/.env
+frontend/.env.local
+backend/data/profile.json
+.DS_Store
+.env
+.env.*
+!.env.example
+*.pem
+*.key

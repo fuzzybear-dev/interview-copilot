@@ -1,0 +1,95 @@
+{
+  "candidate": {
+    "name": "Priya Sharma",
+    "headline": "Senior Software Engineer, real-time backend & platform",
+    "years_experience": 8,
+    "core_skills": ["TypeScript", "Node.js", "Next.js", "Python", "Kafka", "Redis", "PostgreSQL", "AWS", "Docker"]
+  },
+  "summary": "Backend-leaning senior engineer with 8 years across quick-commerce, payments and edtech. Leads a 5-engineer team running order tracking for 1.2M daily orders. Known for event-driven redesigns, latency wins and reliability practices.",
+  "stories": [
+    {
+      "title": "Kafka migration for order tracking",
+      "competencies": ["technical depth", "ownership", "delivery"],
+      "situation": "Order status updates at Kiranakart came from cron polling, so customers saw delivery changes up to 45 s late.",
+      "task": "Make delivery updates real-time for 1.2M daily orders without a risky big-bang rewrite.",
+      "action": "I designed an event-driven flow on Kafka, keyed events by order ID for ordering, ran polling and events in parallel behind a flag, and moved traffic over gradually.",
+      "result": "Status-update latency dropped from 45 s to under 2 s.",
+      "metrics": ["45 s -> <2 s", "1.2M orders/day"]
+    },
+    {
+      "title": "Pushing back on a promo engine launch",
+      "competencies": ["conflict", "influence", "customer focus"],
+      "situation": "Product wanted to ship a new promo engine to 100% of users before a sale, with no feature flags.",
+      "task": "Protect revenue without blocking the launch date.",
+      "action": "I quantified the blast radius, proposed a phased rollout behind flags with pricing dashboards, and agreed the ramp plan with the PM.",
+      "result": "A pricing bug surfaced at 5% traffic and was fixed before full rollout, avoiding an estimated ₹40 lakh in wrong discounts.",
+      "metrics": ["bug caught at 5%", "~₹40 lakh avoided"]
+    },
+    {
+      "title": "Refund outage from a schema migration",
+      "competencies": ["failure", "ownership"],
+      "situation": "At FinLeaf, a schema migration I ran caused 40 minutes of failed refunds.",
+      "task": "Restore service and make sure it couldn't happen again.",
+      "action": "I rolled back, wrote a blameless postmortem, introduced expand/contract migrations and a pre-deploy checklist adopted by the team.",
+      "result": "No migration-related incidents in the following 2 years.",
+      "metrics": ["40 min outage", "0 incidents in 2 yrs"]
+    },
+    {
+      "title": "Diwali sale readiness",
+      "competencies": ["ownership", "delivery", "ambiguity"],
+      "situation": "The Diwali sale was expected to bring several times normal traffic to checkout.",
+      "task": "Own the readiness plan across services.",
+      "action": "I ran load tests to 6x traffic, fixed the bottlenecks found, set up runbooks and an on-call war room.",
+      "result": "Zero checkout downtime across the 3-day peak.",
+      "metrics": ["6x load tested", "0 downtime"]
+    },
+    {
+      "title": "Checkout latency cut",
+      "competencies": ["technical depth", "customer focus"],
+      "situation": "p99 checkout latency was 1.8 s, hurting conversion.",
+      "task": "Bring latency down quickly.",
+      "action": "I profiled the path, removed N+1 queries and added Redis caching for inventory reads with short TTLs.",
+      "result": "p99 latency fell from 1.8 s to 420 ms.",
+      "metrics": ["1.8 s -> 420 ms p99"]
+    },
+    {
+      "title": "Mentoring junior engineers",
+      "competencies": ["mentoring", "leadership"],
+      "situation": "My team had three junior engineers who were new to production on-call.",
+      "task": "Grow them into independent owners.",
+      "action": "I paired on design docs, rotated them through on-call with shadowing, and gave weekly feedback.",
+      "result": "Two of the three were promoted within 18 months.",
+      "metrics": ["2 of 3 promoted in 18 months"]
+    },
+    {
+      "title": "Reliable webhook delivery",
+      "competencies": ["technical depth", "customer focus"],
+      "situation": "Merchants were missing payment notifications at FinLeaf.",
+      "task": "Make webhook delivery dependable.",
+      "action": "I built retries with exponential backoff, idempotency keys and an SQS dead-letter queue with replay tooling.",
+      "result": "Delivery success rose from 97.1% to 99.95%.",
+      "metrics": ["97.1% -> 99.95%"]
+    }
+  ],
+  "projects": [
+    {"name": "Order-tracking service", "role": "Tech lead", "stack": ["Kafka", "Node.js", "Redis", "PostgreSQL"], "impact": "Real-time updates for 1.2M daily orders"},
+    {"name": "Webhook delivery system", "role": "Owner", "stack": ["Node.js", "AWS SQS"], "impact": "99.95% delivery success"},
+    {"name": "Merchant dashboard migration", "role": "Engineer", "stack": ["Next.js", "React"], "impact": "Lighthouse 38 -> 91"},
+    {"name": "Code-execution sandbox", "role": "Engineer", "stack": ["Docker", "Python"], "impact": "Cold start 6 s -> 1.5 s for 50k students"}
+  ],
+  "jd": {
+    "title": "Staff Engineer, Platform",
+    "company": "RideNow",
+    "must_haves": ["7+ yrs backend at scale", "Kafka/streaming", "distributed systems design", "leading and mentoring", "TypeScript/Node.js or Go"],
+    "nice_to_haves": ["geospatial indexing", "Kubernetes", "WebSockets"]
+  },
+  "requirement_map": [
+    {"requirement": "Kafka/streaming", "evidence": "Kafka migration for order tracking, 1.2M orders/day", "gap": false},
+    {"requirement": "Distributed systems: idempotency, back-pressure", "evidence": "Webhook retries with idempotency keys and DLQ", "gap": false},
+    {"requirement": "Leading and mentoring", "evidence": "Leads 5 engineers; 2 juniors promoted", "gap": false},
+    {"requirement": "Reliability and capacity planning", "evidence": "Diwali readiness, 6x load test, zero downtime", "gap": false},
+    {"requirement": "Geospatial indexing", "evidence": "", "gap": true},
+    {"requirement": "Kubernetes", "evidence": "Docker and ECS only", "gap": true}
+  ],
+  "preferred_language": "typescript"
+}
