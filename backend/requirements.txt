@@ -1,7 +1,7 @@
 fastapi>=0.115
 uvicorn[standard]>=0.30
 pydantic-settings>=2.4
-openai>=1.50
+openai>=3.68.0
 numpy>=1.26
 torch>=2.2
 silero-vad>=5.1
